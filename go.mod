@@ -1,3 +1,3 @@
-module github.com/mkorobovv/shardbench
+module github.com/mkorobovv/sharding
 
 go 1.25.0

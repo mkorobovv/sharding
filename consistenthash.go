@@ -27,17 +27,17 @@ func (c *ConsistentHashSharding) hash(key string) uint32 {
 	return crc32.ChecksumIEEE([]byte(key))
 }
 
-func (c *ConsistentHashSharding) AddNode(nodeID string) {
+func (c *ConsistentHashSharding) AddShard(shardID string) {
 	c.mu.Lock()
 	defer c.mu.Unlock()
 
 	for i := 0; i < c.replicationFactor; i++ {
-		virtualNode := fmt.Sprintf("%s_%d", nodeID, i)
+		virtualNode := fmt.Sprintf("%s_%d", shardID, i)
 
 		hashKey := c.hash(virtualNode)
 
 		if _, exists := c.ring[hashKey]; !exists {
-			c.ring[hashKey] = nodeID
+			c.ring[hashKey] = shardID
 
 			c.sortedHashKeys = append(c.sortedHashKeys, hashKey)
 		}
